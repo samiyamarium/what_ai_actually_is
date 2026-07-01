@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>What AI Actually Is - Crash Course</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <style>
+        .modal-active {
+            display: flex !important;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased">
+
+    <!-- Top Hero Section -->
+    <header class="bg-gradient-to-r from-blue-600 to-indigo-700 text-white py-12 px-6 shadow-md text-center">
+        <div class="max-w-4xl mx-auto">
+            <span class="text-xs font-bold uppercase tracking-widest bg-blue-500/30 px-3 py-1 rounded-full text-blue-100">Foundations Course Overview</span>
+            <h1 class="text-3xl md:text-5xl font-extrabold mt-3 tracking-tight">What AI Actually Is: A Crash Course</h1>
+            <p class="text-md md:text-xl text-indigo-100 mt-4 font-light max-w-2xl mx-auto">
+                9 Ideas, No Math, No Code. Peeking under the hood to see why AI behaves the way it does so failures become predictable.
+            </p>
+        </div>
+    </header>
+
+    <!-- Main Content Grid -->
+    <main class="max-w-6xl mx-auto px-4 py-12">
+        <div class="text-center mb-10">
+            <h2 class="text-2xl font-bold text-slate-900">The Core Framework</h2>
+            <p class="text-slate-500 mt-1 text-sm">Click any concept card below to open its detailed breakdown and underlying mechanisms.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            
+            <!-- Idea 1 Card -->
+            <div onclick="openModal('modal-idea1')" class="bg-white rounded-xl shadow-xs border border-slate-200/80 p-6 hover:shadow-md hover:border-blue-400 transition-all duration-200 cursor-pointer group flex flex-col justify-between">
+                <div>
+                    <div class="w-10 h-10 bg-blue-50 text-blue-600 rounded-lg flex items-center justify-center font-bold text-sm mb-4 group-hover:bg-blue-600 group-hover:text-white transition-colors">1</div>
+                    <h3 class="text-lg font-bold text-slate-900 group-hover:text-blue-600 transition-colors">It Predicts text; It Doesn't Look Things Up</h3>
+                    <p class="text-slate-600 text-sm mt-2 line-clamp-3">Language models work like an advanced autocomplete writer, generating what most plausibly comes next token-by-token based on training text patterns, rather than acting like a librarian scanning a database row.</p>
+                </div>
+                <span class="text-xs font-medium text-blue-600 mt-4 inline-flex items-center gap-1 group-hover:underline">Read full analysis &rarr;</span>
+            </div>
+
+            <!-- Idea 2 Card -->
+            <div onclick="openModal('modal-idea2')" class="bg-white rounded-xl shadow-xs border border-slate-200/80 p-6 hover:shadow-md hover:border-blue-400 transition-all duration-200 cursor-pointer group flex flex-col justify-between">
+                <div>
+                    <div class="w-10 h-10 bg-blue-50 text-blue-600 rounded-lg flex items-center justify-center font-bold text-sm mb-4 group-hover:bg-blue-600 group-hover:text-white transition-colors">2</div>
+                    <h3 class="text-lg font-bold text-slate-900 group-hover:text-blue-600 transition-colors">It Learned by Reading, Then Learning Stopped</h3>
+                    <p class="text-slate-600 text-sm mt-2 line-clamp-3">Models adjust internal numeric weights during training. Once finished, they are frozen. Running inferences across conversations updates zero internal numbers, meaning they are permanently stateless experts up to a specific date.</p>
+                </div>
+                <span class="text-xs font-medium text-blue-600 mt-4 inline-flex items-center gap-1 group-hover:underline">Read full analysis &rarr;</span>
+            </div>
+
+            <!-- Pre-Alpha Preview Note Card (Dynamic context mapping) -->
+            <div class="bg-slate-900 text-slate-100 rounded-xl p-6 shadow-xs flex flex-col justify-between border border-slate-800">
+                <div>
+                    <div class="text-xs uppercase tracking-wider font-bold text-indigo-400 mb-2">Core Takeaway</div>
+                    <h3 class="text-lg font-semibold tracking-tight">The "Strawberry" Problem</h3>
+                    <p class="text-slate-400 text-xs mt-2 leading-relaxed">
+                        Asking an LLM how many times "r" appears in "strawberry" trips it up because it sees <strong>tokens</strong> (Idea 4), not structural letters. Forcing it to break down phrases step-by-step bypasses this visual blindness.
+                    </p>
+                </div>
+                <div class="mt-4 pt-4 border-t border-slate-800 text-[11px] text-slate-500 font-mono">
+                    Status: Course Foundations Loaded
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- POPUP MODALS FRAMEWORK -->
+
+    <!-- Modal Idea 1 -->
+    <div id="modal-idea1" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 items-center justify-center p-4" onclick="closeModalOnOuterClick(event, 'modal-idea1')">
+        <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[85vh] overflow-y-auto shadow-2xl border border-slate-100 animate-in fade-in zoom-in-95 duration-150 flex flex-col">
+            <div class="p-6 border-b border-slate-100 flex justify-between items-start sticky top-0 bg-white z-10">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-blue-600 bg-blue-50 px-2 py-0.5 rounded">Idea 01</span>
+                    <h2 class="text-xl font-bold text-slate-900 mt-1">Prediction vs. Retrieval</h2>
+                </div>
+                <button onclick="closeModal('modal-idea1')" class="text-slate-400 hover:text-slate-600 text-2xl font-semibold leading-none p-1">&times;</button>
+            </div>
+            <div class="p-6 space-y-4 text-sm leading-relaxed text-slate-600">
+                <p class="font-semibold text-slate-900 text-base">Stop picturing a librarian who retrieves. Start picturing a writer who continues.</p>
+                <p>When you ask an AI a question, it doesn't search an encyclopedia or matching database records. It evaluates the string patterns in your prompt and predicts what token (word fragment) logically finishes that sequence.</p>
+                
+                <div class="bg-slate-50 border border-slate-200 rounded-lg p-4 space-y-2">
+                    <p class="text-xs font-bold text-slate-700 uppercase tracking-wider">How Context Alters Outcomes:</p>
+                    <ul class="list-disc pl-4 space-y-1 text-xs">
+                        <li><strong>High Density:</strong> Asking for the capital of France matches massive training volumes. The most probable prediction is factually accurate.</li>
+                        <li><strong>Low Density:</strong> Asking for details on an obscure self-published novel forces the model to blend similar sounding prose together. It keeps predicting even when factual truth doesn't exist.</li>
+                    </ul>
+                </div>
+                
+                <p><strong>Temperature Setting:</strong> This mechanism handles the randomness. A lower temperature forces the model to choose only the absolute most likely mathematical continuation (repetitive, precise), while a high temperature opens selection to less predictable paths (creative, loose).</p>
+            </div>
+            <div class="p-4 bg-slate-50 border-t border-slate-100 flex justify-end">
+                <button onclick="closeModal('modal-idea1')" class="px-4 py-2 bg-slate-900 text-white font-medium text-xs rounded-lg hover:bg-slate-800 transition-colors">Got it</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Idea 2 -->
+    <div id="modal-idea2" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 items-center justify-center p-4" onclick="closeModalOnOuterClick(event, 'modal-idea2')">
+        <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[85vh] overflow-y-auto shadow-2xl border border-slate-100 animate-in fade-in zoom-in-95 duration-150 flex flex-col">
+            <div class="p-6 border-b border-slate-100 flex justify-between items-start sticky top-0 bg-white z-10">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-blue-600 bg-blue-50 px-2 py-0.5 rounded">Idea 02</span>
+                    <h2 class="text-xl font-bold text-slate-900 mt-1">Frozen Parameters & Inference</h2>
+                </div>
+                <button onclick="closeModal('modal-idea2')" class="text-slate-400 hover:text-slate-600 text-2xl font-semibold leading-none p-1">&times;</button>
+            </div>
+            <div class="p-6 space-y-4 text-sm leading-relaxed text-slate-600">
+                <p>An AI model has two clear phases in its lifecycle that explain why it lacks human-like persistent memory:</p>
+                
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 my-2">
+                    <div class="border border-slate-200 p-3 rounded-lg bg-slate-50/50">
+                        <strong class="text-slate-900 block text-xs uppercase tracking-wide mb-1">1. Training (The Past)</strong>
+                        <p class="text-xs text-slate-600">The slow, massively expensive computational stage where weights/parameters are adjusted based on reading billions of web lines. This is finished once before release.</p>
+                    </div>
+                    <div class="border border-slate-200 p-3 rounded-lg bg-slate-50/50">
+                        <strong class="text-slate-900 block text-xs uppercase tracking-wide mb-1">2. Inference (The Present)</strong>
+                        <p class="text-xs text-slate-600">Every time you chat. The frozen model reads your prompt, executes predictions across its static numbers, and generates outputs without altering anything internally.</p>
+                    </div>
+                </div>
+
+                <p><strong>The Core Rule of Statelesness:</strong> When you correct a model within a chat session, it doesn't "learn" anything permanent. It simply treats your correction as added textual weight inside its current sliding input window. Once that session closes, it starts the next session with completely fresh, unchanged, amnesic weights.</p>
+                
+                <p class="text-xs text-slate-500 italic">Note: App features like continuous "memory" work by quietly injecting saved user files back into the top hidden prompt layer, not by modifying underlying structural numbers.</p>
+            </div>
+            <div class="p-4 bg-slate-50 border-t border-slate-100 flex justify-end">
+                <button onclick="closeModal('modal-idea2')" class="px-4 py-2 bg-slate-900 text-white font-medium text-xs rounded-lg hover:bg-slate-800 transition-colors">Got it</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Script Logic to Open/Close Popups Safely -->
+    <script>
+        function openModal(id) {
+            const modal = document.getElementById(id);
+            if (modal) {
+                modal.classList.add('modal-active');
+                document.body.style.overflow = 'hidden'; // Lock background scroll
+            }
+        }
+
+        function closeModal(id) {
+            const modal = document.getElementById(id);
+            if (modal) {
+                modal.classList.remove('modal-active');
+                document.body.style.overflow = ''; // Unlock background scroll
+            }
+        }
+
+        function closeModalOnOuterClick(event, id) {
+            // Closes modal only if user clicks background overlay, not the content card wrapper
+            if (event.target.id === id) {
+                closeModal(id);
+            }
+        }
+
+        // Close via Escape key
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                const activeModals = document.querySelectorAll('.modal-active');
+                activeModals.forEach(modal => closeModal(modal.id));
+            }
+        });
+    </script>
+</body>
+</html>
